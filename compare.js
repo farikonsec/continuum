@@ -21,6 +21,11 @@ function measureText(m){
 }
 function comparison(i){
  const id=renderIDs[i],group=catalogue[i][2];
+ if(id===90)return [91,'elephant shoulder height'];
+ if(id===91)return [21,'human height'];
+ if(id===92)return [93,'ant body length'];
+ if(id===93)return [92,'bee body length'];
+ if(id===94||id===95)return [56,'hair width'];
  if(id===24)return [71,'gold-atom width'];
  if(id===71)return [24,'SARS-CoV-2 diameter'];
  if(id===2||group===2)return id===4?[6,'Earth diameter']:[4,'Sun diameter'];
@@ -75,7 +80,7 @@ $('context').onclick=$('compare').onclick=()=>{if(mode){$('info').click();return
 function layoutRail(){
  labels.forEach(a=>a.style.visibility="hidden");
  const used=[],width=rail.clientWidth;
- for(let j of new Set(mode?[current,...labels.keys()]:[current,HUMAN,0,LAST,...[2,4,6,1,10,12,9,24,11,49,20,56,19,30,27,50,36,23,65,13].map(at)])){
+ for(let j of new Set(mode?[current,...labels.keys()]:[current,HUMAN,0,LAST,...[2,4,6,90,93,1,10,12,9,24,11,49,20,56,19,30,50,36,23,65].map(at)])){
   if(j<0)continue;
   const a=labels[j],w=a.offsetWidth,x=Math.max(w*.42,Math.min(width-w*.42,width*j/LAST));
   const ok=used.every(([l,r])=>x+w/2+14<l||x-w/2-14>r);

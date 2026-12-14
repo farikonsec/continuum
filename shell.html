@@ -183,6 +183,39 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
 @media(max-width:850px){#volume{top:calc(100% + 3px);right:0}#modes button{font-size:12px;padding:7px 13px}#modes{top:calc(100% + 22px)}#expand,#tune{top:calc(4vh + 108px);font-size:11px}#expand label{display:none}#age,#hz{font-size:11px}}
 @media(max-height:560px){#modes{top:0}#modes button{padding:6px 9px}#expand,#tune{top:65px;padding:4px 8px}#volume{right:0}}
 @media(max-height:560px) and (max-width:920px){.brand{visibility:hidden}#modes{left:0;transform:none}}
+
+#versus,#hold{border:var(--line);background:#0b111bd9;position:absolute;color:#efefef;padding:9px 15px;gap:5px;font-size:13px}
+#versus{left:var(--pad);top:calc(4vh + 57px)}
+#versus svg,#vsName,#mult{color:var(--gold)}
+#versus svg{width:16px;margin-right:3px}
+#versus:hover,#hold:hover{background:#2c2b2a}
+.together .row,.together #expand,.together .zoom,.together #tinyPerson,.together #humanRuler{visibility:hidden}
+#stage{position:absolute;inset:0;text-align:center;text-shadow:0 2px 8px #02040a}
+.subject,.multiple,#hold{left:50%;transform:translateX(-50%)}
+.subject{border-radius:14px;position:absolute;flex-direction:column;top:var(--label);width:38%;gap:5px;line-height:1.2;padding-bottom:8px}
+#leftItem{left:calc(50% - var(--sep));color:#8ad8ff}
+#rightItem{left:calc(50% + var(--sep));color:var(--gold)}
+.subject i{height:9px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;position:relative;margin-bottom:9px;max-width:100%}
+.subject b{color:white;font-weight:400;font-size:clamp(17px,2.05vw,40px);letter-spacing:-.035em}
+.subject span{font-size:clamp(14px,1.43vw,29px)}
+#stage small{font-size:12px;color:#b8c4d1}
+#inset{color:#ffd59b;font:12px system-ui}
+.multiple{position:absolute;top:calc(var(--label) + 22px);display:grid;gap:6px;white-space:nowrap}
+#mult{font-size:clamp(19px,2.4vw,42px);letter-spacing:-.04em;font-weight:400}
+#hold{top:calc(4vh + 60px);padding:8px 18px}
+@media(max-width:1190px){#hold{top:calc(4vh + 113px)}#versus{font-size:12px;padding:8px 10px}}
+@media(max-width:870px){#versus{left:50%;transform:translateX(-50%);top:calc(4vh + 110px);white-space:nowrap}body:has(#expand:not([hidden])) #versus{top:calc(4vh + 163px)}.multiple{top:calc(var(--label) - 62px)}}
+@media(max-width:670px){.subject{width:44%}#stage small,#inset{font-size:10px}.multiple{top:calc(4vh + 115px)}#hold{top:auto;bottom:112px}#mult{font-size:24px}.subject b{font-size:16px}#versus{font-size:11px}.subject i{margin-bottom:4px}}
+@media(max-height:610px){.subject{gap:2px}.subject i{margin:0}.subject b{font-size:15px}#stage small,#inset{font-size:10px}#hold,#versus{top:62px;bottom:auto;padding:6px 10px;font-size:11px}.multiple{top:calc(var(--label) + 8px)}}
+
+.subject i:before,.subject i:after{content:'';position:absolute;top:0;left:0;height:100%;border-left:1px solid}
+.subject i:after{left:100%}
+.subject i.divisions{background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat, repeating-linear-gradient(to right,currentColor 0 1px,transparent 1px var(--spacing)) center/100% 6px no-repeat}
+.subject i.unresolved:before{height:4px;width:4px;border:1px solid;border-radius:50%;top:2px;left:-3px}
+.subject i.unresolved:after{display:none}
+@media(min-width:900px) and (min-height:620px){.together .zoom{visibility:visible}}
+@media(min-width:671px) and (max-width:870px) and (min-height:610px){.multiple{top:calc(var(--label) + 19px)}}
+@media(max-height:710px) and (max-width:670px){#hold{bottom:95px}#stage .subject{gap:2px}#stage .subject i{margin:0}.multiple{top:calc(4vh + 112px)}}
 </style></head>
 <body>
 <canvas id="view" aria-label="3D scale explorer. Scroll to zoom. Drag to orbit."></canvas>
@@ -198,6 +231,13 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
  <button class="circle" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
  </div>
 </header>
+<button id="versus" hidden title="Reopen the last comparison (V)"><svg viewBox="0 0 24 24"><path d="M3 5v14m18-14v14M6 12h12m-3-3 3 3-3 3M9 9l-3 3 3 3"/></svg>Compare with <span id="vsName"></span></button>
+<section id="stage" hidden aria-label="Length comparison">
+ <button id="leftItem" class="subject"><i></i><b></b><span></span><small></small></button>
+ <button id="rightItem" class="subject"><i></i><b></b><span></span><small></small><em id="inset" hidden></em></button>
+ <div class="multiple"><strong id="mult"></strong><small>Length ratio</small></div>
+ <button id="hold">Hold comparison</button>
+</section>
 <div class="zoom">
 <button id="plus" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg></button><i></i>
 <button id="home" title="Center this view (R)" aria-label="Center this view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M2 12h4m12 0h4M12 2v4m0 12v4"/></svg></button><i></i>
@@ -217,7 +257,7 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
 <div id="rail" role="slider" aria-label="Zoom from cosmic to subatomic" aria-valuemin="0" aria-valuemax="80" tabindex="0"><div id="track"></div><div id="cursor"></div><div id="tip" hidden></div></div>
 </footer></div>
 <dialog id="menu"><button aria-label="Close" class="close circle">✕</button><div class="micro">Continuum</div><h2>All scales</h2><input id="find" type="search" placeholder="Search objects, waves and particles" aria-label="Search the catalogue"><div id="filters"></div><small id="resultCount"></small><div id="list"></div><p id="empty" hidden>No matches. Try another category or a shorter search.</p></dialog>
-<dialog id="detail"><button aria-label="Close" class="close circle">✕</button><div class="micro" id="category"></div><h2 id="heading"></h2><p id="description"></p><small id="note"></small><hr><small>Scroll or pinch to zoom. Drag to orbit. Use ← and → for adjacent views, Space for the tour, R to recenter, S for sound, C to compare sizes, M to freeze motion, and H to hide or show controls. Double-click the scene to toggle controls.</small></dialog>
+<dialog id="detail"><button aria-label="Close" class="close circle">✕</button><div class="micro" id="category"></div><h2 id="heading"></h2><p id="description"></p><small id="note"></small><hr><small>Scroll or pinch to zoom. Drag to orbit. Use ← and → for adjacent views, Space for the tour, R to recenter, S for sound, C for human scale, V to compare the previous view, M to freeze motion, and H to hide or show controls. Double-click the scene to toggle controls.</small></dialog>
 <dialog id="comparison"><button aria-label="Close" class="close circle">✕</button>
 <div class="micro">Size comparison</div><h2 id="compareTitle"></h2><div id="measure"></div>
 <div id="relative"></div><div id="diagram"><svg class="man" viewBox="0 0 34 62" aria-hidden="true"><circle cx="17" cy="5" r="4.5"/><path d="M14 10Q17 11 20 10L26 13Q28 14 28 17L31 32Q30 35 28 33L24 18L23 31L22 59Q21 62 18.8 60L17 36L15 60Q13 62 12 59L10.8 31L10 18L6 33Q4 35 3 32L6 16Q6.4 13.3 9 12Z"/></svg><div class="levels"><span id="scaleCaption"></span><div id="ladder"></div><small id="decades"></small></div></div>

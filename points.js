@@ -8,7 +8,7 @@ layout(location=0) in vec3 pos;
 layout(location=1) in vec2 attr;
 uniform int scene;uniform float expansion,horizon;
 uniform float t,zoom,yaw,pitch,weight;
-uniform vec2 res;
+uniform vec2 res,offset;uniform float gain,paired;
 out vec3 hue;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 void main(){
@@ -94,12 +94,9 @@ void main(){
  }
  if(scene==11||(scene>=70&&scene<=75))hue*=.92+.87*cos(float(gl_VertexID)*2.39996+t*(1.8+3.*attr.x));
  float perspective=scene==14||scene==30?1.:1./max(.12,1.-p.z*.81*zoom);
- gl_Position=vec4(p.xy*zoom*scale*2./res*perspective+vec2(0.,.12),0.,1.);
+ gl_Position=vec4(p.xy*zoom*scale*2./res*perspective+vec2(0.,.12)+offset,0.,1.);
  gl_PointSize=clamp(size*scale/805.*pow(perspective*zoom,.62),1.3,20.);
- float f=exp(-dot(p.xy,p.xy)*perspective*perspective*zoom*zoom*8.);
- float tr=zoom>1.?weight:1.-weight;
- float w=tr*(1.-f*(1.-pow(tr,6.)));
- hue*=zoom>1.?w:1.-w;
+ hue*=gain*mix(1.,1.-smoothstep(.31,.47,length(p.xy)),paired);
 }`,`#version 300 es
 precision highp float;
 in vec3 hue;

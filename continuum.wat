@@ -52,6 +52,9 @@
  (func (export "compare") (param $i i32)(param $height f64)(result f64)
   local.get $i call $length local.get $height f64.div
   local.get $height local.get $i call $length f64.div f64.max)
+ ;; Common ruler for the two visible references, with no minimum size.
+ (func (export "sharedSpan") (param $pixels f64)(param $long f64)(param $short f64)(result f64)
+  local.get $short local.get $long f64.div local.get $pixels f64.mul)
  ;; Magnification and opacity of overlapping layers.
  (func (export "zoom") (param $i f64)(result f64)
   global.get $x local.get $i f64.sub f64.const 2.45 f64.mul call $exp)

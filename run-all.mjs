@@ -22,5 +22,5 @@ for(let m=0;m<3;m++){
 }
 
 await page.waitForFunction('!playing');}
-assert.equal(total,90);console.log(total,'tour stops passed with active audio');
+assert.equal(total,96);console.log(total,'tour stops passed with active audio');
 }finally{await browser.close()}

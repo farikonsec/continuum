@@ -2,6 +2,8 @@
 precision highp float;
 precision highp sampler3D;
 uniform vec2 res;
+uniform vec2 offset;
+uniform float paired,gain;
 uniform float t,zoom,yaw,pitch,weight;
 uniform int scene;uniform float expansion,horizon,phase,frequency,bandPosition;uniform sampler2D jupiterMap;
 uniform sampler3D volume;

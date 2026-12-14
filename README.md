@@ -2,11 +2,18 @@
 
 [Launch Continuum](https://farikonsec.github.io/continuum/) · [Jupiter](https://farikonsec.github.io/continuum/#jupiter) · [Sound in air](https://farikonsec.github.io/continuum/#sound-in-air) · [Observable universe](https://farikonsec.github.io/continuum/#observable-universe)
 
-Explore 90 scenes with three ways to navigate. **Sizes** compares reference lengths. **Waves** shows wavelength and frequency. **Particles** presents quantum properties without inventing particle diameters.
+Explore 96 scenes with three ways to navigate. **Sizes** compares reference lengths. **Waves** shows wavelength and frequency. **Particles** presents quantum properties without inventing particle diameters.
 
 For offline use, download [the standalone file](https://raw.githubusercontent.com/farikonsec/continuum/main/docs/index.html) as Continuum.html and open it directly in a modern WebGL 2 browser. No server, installation, or network access is required to run the viewer.
 
 ## Explore
+
+Try [blue whale and elephant](https://farikonsec.github.io/continuum/#blue-whale-vs-african-elephant), [worker bee and ant](https://farikonsec.github.io/continuum/#honeybee-vs-black-garden-ant) or [day-five embryo and plankton](https://farikonsec.github.io/continuum/#human-embryo-vs-plankton). These links open with the two lengths aligned on a common scale.
+
+When moving between Sizes views, the larger reference appears on the left. The rulers use one scale, with divisions on the longer ruler at intervals of the shorter length whenever space permits. A label discloses magnification when the smaller subject needs enlarging. The bar still represents the true proportion, with a dot when the width is below one pixel. Models are illustrative. Use the bars for measurements, particularly for objects with no sharp edge or with an axis such as shoulder height or hair width.
+
+Select **Hold comparison** while moving, or **Compare with** after you arrive. **V** toggles the comparison. Select either name to focus on it. Use a URL fragment like `#blue-whale-vs-human` to open any two Sizes scenes together. The model of a human defaults to 1.70 m. The human control changes that session’s height.
+
 
 The opening view shows M87*. For the complete trip, choose **Universe** on the bottom rail or **Observable universe** under **All scales**, then press Play. You can start the tour from any scene.
 
@@ -42,12 +49,14 @@ The build assembles continuum.wat to continuum.wasm with WABT, then embeds the m
 - **hole.glsl** integrates the null orbit equation in a Schwarzschild geometry to approximate light bending through a thin accretion disk. The disk brightness, apparent color, and dynamics are artistic choices. This is a nonrotating model inspired by M87*.
 - **atlas.glsl**, **scene.glsl**, **extended.glsl**, **common.glsl**, and **points.js** draw the remaining environments using procedural surfaces, volume sampling, ray marching, and point clouds.
 - **audio.js** uses Web Audio to synthesize oscillators, a changing score with gently detuned pads, plucked keys, stereo echoes, filtered noise and reverb.
+- **life.js** generates the animals, diatom and blastocyst as indexed 3D meshes. The renderer uses a depth buffer, layered transparent surfaces, skin and shell shaders, and local deformations for movement.
+- **bridge.js** positions both live scenes and draws the ruler labels. WebAssembly’s `sharedSpan` computes how many pixels represent the smaller length on the same scale.
 - **compare.js** links the user-selected height to the assembly ratio function.
 - **catalog.js**, **captions.js**, **ui.js** and **shell.html** implement the controls and presentation.
 
 ## Reading the scales
 
-The 73 stops on Sizes span roughly 62 orders of magnitude from the observable universe at 8.7 × 10²⁶ meters to the Planck length at about 1.616 × 10⁻³⁵ meters. Each stop has equal space on the rail. The readout interpolates logarithmically between stops. The gold text compares the named subject at its own scale. Sizes and ratios are approximate. The bar count in the comparison panel rounds up to whole orders of magnitude. Visual magnification is compressed so objects at very different scales remain visible during transitions. Separate subjects are linked by the camera journey. Their positions do not represent a continuous physical location or a chain of containment.
+The 79 stops on Sizes span roughly 62 orders of magnitude from the observable universe at 8.7 × 10²⁶ meters to the Planck length at about 1.616 × 10⁻³⁵ meters. Each stop has equal space on the rail. The main readout gives the named subject’s reference length. The gold text compares the named subject at its own scale. Sizes and ratios are approximate. The bar count in the comparison panel rounds up to whole orders of magnitude. Visual magnification is compressed so objects at very different scales remain visible during transitions. Separate subjects are linked by the camera journey. Their positions do not represent a continuous physical location or a chain of containment.
 
 In **Expanding space**, the same comoving region has a proper span of 5 × 10²⁶ m today. The display keeps each galaxy marker the same size as the gaps grow. **Observable universe** shows an observer’s growing particle horizon, a causal boundary. The dots are idealized tracers. Neither scene is an observation or an outside view of the entire universe.
 
@@ -73,6 +82,15 @@ Element widths use twice the covalent radius. The hydrogen cloud samples a stati
 - [NASA on the observable universe](https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/) and the [University of Hawaiʻi on Laniakea](https://legacy.ifa.hawaii.edu/info/press-releases/Laniakea/) give context for the largest scenes.
 - The [Particle Data Group review of grand unified theories](https://pdg.lbl.gov/2021/reviews/rpp2021-rev-guts.pdf) describes the hypothetical high-energy scale used in the penultimate scene. Its corresponding length is estimated with ℏc/E.
 - The [NIST CODATA constants](https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf) give the Planck length.
+
+## Living subjects
+
+Lengths describe individual examples. Individuals and developmental stages vary.
+
+- [NOAA’s blue whale account](https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-wonderful-whales) gives an upper length near 31 m. This model is 30 m long. The [African savanna elephant](https://animaldiversity.org/accounts/Loxodonta_africana/) is an adult male 3.2 m tall at the shoulder.
+- [Worker honeybee](https://www.biokids.umich.edu/critters/Apis_mellifera/) and [black garden ant](https://atlaszoologic.ro/en/insecte/furnica-neagra) body lengths are 13 mm and 4 mm, excluding appendages.
+- [SMHI’s description of Coscinodiscus radiatus](https://www.smhi.se/oceanografi/oce_info_data/plankton_checklist/diatoms/coscinodiscus_radiatus.htm) gives a diameter of 30 to 180 µm. The example is 60 µm.
+- [UNSW Embryology on Carnegie stage 3](https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_3) gives approximately 0.1 to 0.2 mm around days four to five after fertilization. The cutaway uses a 0.15 mm diameter.
 
 ## Additional references
 

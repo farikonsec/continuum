@@ -36,12 +36,15 @@ EXTENDED_SHADER
 ATLAS_SHADER
 WAVE_SHADER
 void main(){
- vec2 uv=(gl_FragCoord.xy-res*vec2(.5,.56))/min(res.y,res.x*1.1);
- vec3 c=scene>=81?waveView(uv):scene==46?jovian(uv):scene>=30?atlas(uv):scene>=14?extended(uv):scene==2?hole(uv):renderScene(uv);
- float transition=zoom>1.?weight:1.-weight;
- float focus=exp(-dot(uv,uv)*8.);
- float w=transition*(1.-focus*(1.-pow(transition,6.)));
- color=vec4(c*(zoom>1.?w:1.-w),1.);
+ vec2 uv=(gl_FragCoord.xy-res*(vec2(.5,.56)+.5*offset))/min(res.y,res.x*1.1);
+ vec3 c=scene>=90?field(uv,scene==90||scene==94?vec3(.039,.29,.51):scene==95?vec3(.42,.12,.19):vec3(.14,.25,.34))*.64+vec3(.054,.108,.137)*exp(-12.*dot(uv,uv)):scene>=81?waveView(uv):scene==46?jovian(uv):scene>=30?atlas(uv):scene>=14?extended(uv):scene==2?hole(uv):renderScene(uv);
+ if(paired>0.){
+  float fall=1.-smoothstep(.42,.89,length(uv)/max(.001,zoom));
+  c*=mix(1.,scene>=90?.058:fall,paired);
+  vec2 st=gl_FragCoord.xy/res-.5;
+  c+=vec3(.008,.022,.043)*paired*exp(-4.*dot(st,st));
+ }
+ color=vec4(c*gain,1.);
 }`);
 const post=program(vert,`#version 300 es
 precision highp float;
@@ -79,6 +82,7 @@ ji.src='data:image/png;base64,JUPITER_DATA';
 gl.useProgram(visual);gl.uniform1i(loc(visual,'jupiterMap'),3);
 gl.uniform1i(loc(visual,'earth'),2);gl.uniform1i(loc(visual,'volume'),1);
 const hdr=gl.getExtension('EXT_color_buffer_float') && gl.getExtension('OES_texture_float_linear');
+const depth=gl.createRenderbuffer();
 function resize(){
  const r=Math.min(devicePixelRatio,Math.sqrt(2250000/(innerWidth*innerHeight)))*quality;
  canvas.width=Math.round(innerWidth*r);canvas.height=Math.round(innerHeight*r);
@@ -87,35 +91,42 @@ function resize(){
  for(let n of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(T,n,gl.CLAMP_TO_EDGE);
  gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+ gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
+ gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,canvas.width,canvas.height);
+ gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,T,target,0);
  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('Framebuffer unavailable');
  gl.viewport(0,0,canvas.width,canvas.height);
 }
 resize();addEventListener('resize',resize);
+let plane;
 function uniforms(p,id){
  gl.useProgram(p);
+ gl.uniform2f(loc(p,'offset'),plane.x,plane.y);
  gl.uniform2f(loc(p,'res'),canvas.width,canvas.height);
  gl.uniform1i(loc(p,'scene'),renderIDs[id]);gl.uniform1f(loc(p,'expansion'),expansion);
- for(let [name,x] of Object.entries({zoom:engine.zoom(id),t:clock,horizon:epoch(expansion)[2],phase:wavePhase,bandPosition:Number($('dial').value),frequency:waveFrequency,weight:engine.weight(id),pitch:engine.pitch.value,yaw:engine.yaw.value}))gl.uniform1f(loc(p,name),x);
+ for(let [name,x] of Object.entries({zoom:plane.z,gain:plane.g,paired:plane.blend,t:clock,horizon:epoch(expansion)[2],phase:wavePhase,bandPosition:Number($('dial').value),frequency:waveFrequency,weight:engine.weight(id),pitch:engine.pitch.value*(1.-plane.blend),yaw:engine.yaw.value*(1.-plane.blend)}))gl.uniform1f(loc(p,name),x);
 }
 CATALOG_JS
 CAPTIONS_JS
 let expansion=.25,expanding=true;
 PHYSICS_JS
+LIFE_JS
 POINTS_JS
 AUDIO_JS
 UI_JS
+BRIDGE_JS
 function draw(ms){
  const dt=Math.min(.1,(ms-last)*.001);adapt((ms-last)*.001);last=ms;
  if(!still)clock+=dt;
  update(dt);
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
  gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
- for(let id=0;id<scenes.length;id++){
-  if(engine.weight(id)<.00001)continue;
+ for(plane of compose()){
+  const id=plane.i;
   uniforms(visual,id);
   gl.drawArrays(gl.TRIANGLES,0,3);
-  drawPoints(id);
+  if(renderIDs[id]>=90)drawLife(id);else drawPoints(id);
  }
  gl.disable(gl.BLEND);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);

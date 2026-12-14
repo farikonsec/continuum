@@ -1,4 +1,5 @@
 const rail=$('rail'),cursor=$('cursor'),tip=$('tip'),play=$('play'),menu=$('menu'),detail=$('detail');
+let prior=-1,trip=null,locked=null;
 const labels=[],nodes=[],items=[];
 let seenExpansion=-1,current=-1,tourFrom=0,tourTime=0;
 const pi=Math.PI;
@@ -15,6 +16,7 @@ $('freeze').onclick=()=>{still=!still;motion()};
 function setPlay(v){
  playing=v;accessible(play,v?'Pause tour (Space)':'Play tour (Space)',v?pauseIcon:playIcon);
  if(v){
+  leavePair();
   if(engine.position.value>=LAST-.01){engine.seek(0);engine.position.value=0}
   tourFrom=Math.max(0,engine.position.value);tourTime=0;engine.reset();
  }
@@ -40,7 +42,7 @@ function makeRail(){
 }
 function switchMode(m,id=lastVisited[m]){
  if(current>=0)lastVisited[mode]=renderIDs[current];
- setPlay(false);bindSet(m,id);makeRail();current=-1;update(0);
+ leavePair();prior=-1;setPlay(false);bindSet(m,id);makeRail();current=-1;update(0);
 }
 [...$('modes').children].forEach((b,m)=>b.onclick=()=>{if(m!==mode)switchMode(m)});
 records.forEach((r,i)=>{
@@ -67,7 +69,7 @@ function freqText(f){
  const k=Math.min(8,Math.max(0,Math.floor(Math.log10(f)/3)));
  return fmt(f/1000**k)+' '+['','k','M','G','T','P','E','Z','Y'][k]+'Hz';
 }
-function go(x){setPlay(false);engine.seek(x)}
+function go(x,animate=true){setPlay(false);if(animate)beginTrip(x);else leavePair();engine.seek(x)}
 function step(d){go(Math.max(0,Math.min(LAST,Math.round(engine.target.value)+d)))}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('plus').onclick=()=>go(engine.target.value+.2);$('minus').onclick=()=>go(engine.target.value-.2);
@@ -87,6 +89,7 @@ for(let d of [menu,detail,$('comparison')]){
 if(!document.fullscreenEnabled)$('full').style.display='none';
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
 function update(dt){
+ tickTrip(dt);
  if(playing){
   tourTime+=dt;
   const end=Math.floor(tourFrom+.001)+1;
@@ -97,8 +100,9 @@ function update(dt){
    if(a>=1){tourFrom=end;tourTime=0}
   }
  }
- const exponent=engine.tick(dt),x=Math.max(0,Math.min(LAST,engine.position.value)),idx=Math.round(x);
+ engine.tick(dt);const x=Math.max(0,Math.min(LAST,engine.position.value)),idx=Math.round(x);
  if(current!==idx){
+  if(current>=0&&!mode&&!trip&&!locked)prior=current;
   current=idx;
   $('caption').textContent=captions[renderIDs[idx]];
   $('name').classList.toggle('long',scenes[idx][0].length>16);
@@ -131,7 +135,7 @@ function update(dt){
  scoreFrame(x,dt);
  const id=renderIDs[idx];
  if(id===30||id===14){
-  if(!still&&expanding){
+  if(!still&&expanding&&!locked&&!trip){
    expansion=scaleAtTime(Math.min(1,epoch(expansion)[1]+dt*(playing?.31:.062)));
   }
   $('factor').value=expansion;
@@ -140,7 +144,7 @@ function update(dt){
   if(Math.round(expansion*1000)!==seenExpansion){refreshCompare();seenExpansion=Math.round(expansion*1000)}
   $('restart').textContent=expansion===1?'Replay':expanding&&!still?'Pause':'Play';
  }
- const size=modelLength(idx),rest=Math.abs(x-idx)<.03;
+ const size=modelLength(idx);
  let text;
  if(mode===1){
   if(!still)wavePhase=(wavePhase+dt*(1.2+2.7*Number($('dial').value)))%(2*pi);
@@ -148,15 +152,15 @@ function update(dt){
   $('dial').setAttribute('aria-valuetext',$('hz').textContent);
   text='λ '+metric(engine.wavelength(waveSpeed(id),waveFrequency));
  }else if(mode===2)text=particleProps[id][0];
- else text=rest||id===14||id===30?(idx===HUMAN?size.toFixed(2)+' m':metric(size)):'10<sup>'+String(Math.round(exponent*10)/10).replace('-','−')+'</sup> m';
+ else text=idx===HUMAN?size.toFixed(2)+' m':metric(size);
  if($('distance').dataset.label!==text){$('distance').innerHTML=text;$('distance').dataset.label=text}
  if(idx===HUMAN){
-  const d=Math.abs(Math.cos(engine.pitch.value))*engine.zoom(idx);
+  const d=Math.abs(Math.cos(engine.pitch.value));
   $('humanRuler').hidden=d<.65||d>1.25;
   $('humanRuler').style.height=Math.min(innerHeight,innerWidth*1.1)*.608*d+'px';
  }
  if(idx===TREE){
-  const d=Math.abs(Math.cos(engine.pitch.value))*engine.zoom(idx);
+  const d=Math.abs(Math.cos(engine.pitch.value));
   $('tinyPerson').hidden=d<.8||d>1.15;
   const h=Math.min(innerHeight,innerWidth*1.1)*.304*d;
   $('tinyPerson').style.height=h*2*lengths[HUMAN]/size+'px';
@@ -184,23 +188,24 @@ $('caption').onclick=$('name').onclick=()=>$('info').click();
 $('factor').oninput=()=>{setPlay(false);expanding=false;expansion=Number($('factor').value)};
 $('restart').onclick=()=>{setPlay(false);if(expansion>=1){expansion=.25;expanding=true}else expanding=still||!expanding;if(still){still=false;motion()}};
 COMPARISON
-makeRail();update(0);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+makeRail();update(0);
+
 function railX(e){let r=rail.getBoundingClientRect();return LAST*clamp((e.clientX-r.left)/r.width,0,1)}
-let scrubbing=false;
-rail.onpointerdown=e=>{rail.setPointerCapture(e.pointerId);scrubbing=true;go(Math.round(railX(e)))};
+let scrubbing=false,railStart=-1,railDragged=false;
+rail.onpointerdown=e=>{rail.setPointerCapture(e.pointerId);scrubbing=true;railStart=railX(e);railDragged=false};
 rail.onpointermove=e=>{
  let x=railX(e);
- if(scrubbing)go(x);if(!scrubbing&&e.target.classList.contains("caption")){tip.hidden=true;return}
+ if(scrubbing&&(railDragged||Math.abs(x-railStart)>.15)){railDragged=true;go(x,false)}if(!scrubbing&&e.target.classList.contains("caption")){tip.hidden=true;return}
  tip.textContent=scenes[Math.round(x)][0];tip.style.left=clamp(x/LAST*100,7,93)+'%';tip.hidden=false;
 };
 rail.onpointerleave=()=>tip.hidden=true;
-rail.onlostpointercapture=rail.onpointerup=e=>{if(!scrubbing)return;scrubbing=false;tip.hidden=true;go(Math.round(railX(e)))};
+rail.onlostpointercapture=rail.onpointerup=e=>{if(!scrubbing)return;scrubbing=false;tip.hidden=true;go(Math.round(railX(e)),!railDragged)};
 window.addEventListener('wheel',e=>{
  if(menu.open||detail.open||comparePanel.open)return;
  e.preventDefault();
  let dir=e.deltaY*(e.deltaMode?18:1);
- if(dir)go(engine.target.value+clamp(dir*(e.ctrlKey?-.017:.0024),-.56,.56));
+ if(dir)go(engine.target.value+clamp(dir*(e.ctrlKey?-.017:.0024),-.56,.56),false);
 },{passive:false});
 const fingers=new Map();
 function dist(){let [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -208,7 +213,7 @@ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);fingers.set(e.poi
 canvas.onpointermove=e=>{
  let a=fingers.get(e.pointerId);if(!a)return;
  let old=fingers.size===2?dist():0;fingers.set(e.pointerId,e);
- if(old>1){go(engine.target.value+Math.log(Math.max(1,dist())/old)*.73)}
+ if(old>1){go(engine.target.value+Math.log(Math.max(1,dist())/old)*.73,false)}
  else engine.orbit((e.x-a.x)*.007,(e.y-a.y)*.005);
 };
 canvas.onpointerup=canvas.onlostpointercapture=canvas.onpointercancel=e=>fingers.delete(e.pointerId);
@@ -223,13 +228,19 @@ window.addEventListener('keydown',e=>{
  if(menu.open||detail.open||comparePanel.open||e.altKey||e.ctrlKey||e.metaKey)return;
  let k=e.key.toLowerCase();
  const actions={s:()=>$('sound').click(),c:()=>$(mode?'info':'compare').click(),arrowleft:()=>step(-1),arrowright:()=>step(1),arrowup:()=>step(1),arrowdown:()=>step(-1),'+':()=>go(engine.target.value+.12),'=':()=>go(engine.target.value+.12),'-':()=>go(engine.target.value-.12),home:()=>go(0),end:()=>go(LAST),' ':()=>play.click(),r:()=>$('home').click(),i:()=>$('index').click(),m:()=>$('freeze').click(),f:()=>$('full').click(),h:toggleUI,escape:()=>document.body.classList.remove('hidden')};
+ if(k==='escape'&&locked){focusPair(current);return}
+ if(k==='v'&&!mode&&(prior>=0||livePair)){hold();return}
  if(Object.hasOwn(actions,k)){e.preventDefault();actions[k]()}
 });
 // A URL fragment opens a particular scene even when the app is run offline.
 function openFragment(){
  const slug=location.hash.slice(1).toLowerCase();
  if(!slug)return;
- const match=records.find(r=>r[4].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')===slug);
- if(match)switchMode(sets.findIndex(set=>set.includes(match)),match[0]);
+ const [match,other]=slug.split('-vs-').map(part=>records.find(r=>r[4].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')===part));
+ if(!match)return;
+ switchMode(sets.findIndex(set=>set.includes(match)),match[0]);
+ if(!mode&&other&&other!==match&&at(other[0])>=0){
+  prior=at(other[0]);locked=[current,prior];
+ }
 }
 addEventListener('hashchange',openFragment);openFragment();
