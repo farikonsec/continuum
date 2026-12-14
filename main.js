@@ -105,7 +105,7 @@ function uniforms(p,id){
  gl.uniform2f(loc(p,'offset'),plane.x,plane.y);
  gl.uniform2f(loc(p,'res'),canvas.width,canvas.height);
  gl.uniform1i(loc(p,'scene'),renderIDs[id]);gl.uniform1f(loc(p,'expansion'),expansion);
- for(let [name,x] of Object.entries({zoom:plane.z,gain:plane.g,paired:plane.blend,t:clock,horizon:epoch(expansion)[2],phase:wavePhase,bandPosition:Number($('dial').value),frequency:waveFrequency,weight:engine.weight(id),pitch:engine.pitch.value*(1.-plane.blend),yaw:engine.yaw.value*(1.-plane.blend)}))gl.uniform1f(loc(p,name),x);
+ for(let [name,x] of Object.entries({exact:lens?1:0,zoom:plane.z,gain:plane.g,paired:plane.blend,t:clock,horizon:epoch(expansion)[2],phase:wavePhase,bandPosition:Number($('dial').value),frequency:waveFrequency,weight:engine.weight(id),pitch:engine.pitch.value*(1.-plane.blend),yaw:engine.yaw.value*(1.-plane.blend)}))gl.uniform1f(loc(p,name),x);
 }
 CATALOG_JS
 CAPTIONS_JS
@@ -114,20 +114,25 @@ PHYSICS_JS
 LIFE_JS
 POINTS_JS
 AUDIO_JS
+TRUE_JS
 UI_JS
 BRIDGE_JS
+initTrueScale();openFragment();
 function draw(ms){
  const dt=Math.min(.1,(ms-last)*.001);adapt((ms-last)*.001);last=ms;
  if(!still)clock+=dt;
- update(dt);
+ if(lens)advanceTrueScale(dt);else update(dt);
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
  gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
- for(plane of compose()){
+ if(lens)gl.enable(gl.SCISSOR_TEST);
+ for(plane of lens?trueLayers():compose()){
+  if(lens)gl.scissor(...plane.clip);
   const id=plane.i;
   uniforms(visual,id);
   gl.drawArrays(gl.TRIANGLES,0,3);
   if(renderIDs[id]>=90)drawLife(id);else drawPoints(id);
  }
+ if(lens)gl.disable(gl.SCISSOR_TEST);
  gl.disable(gl.BLEND);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  unit(0,T,target);gl.generateMipmap(T);

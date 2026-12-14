@@ -2,9 +2,21 @@
 
 [Launch Continuum](https://farikonsec.github.io/continuum/) · [Jupiter](https://farikonsec.github.io/continuum/#jupiter) · [Sound in air](https://farikonsec.github.io/continuum/#sound-in-air) · [Observable universe](https://farikonsec.github.io/continuum/#observable-universe)
 
-Explore 96 scenes with three ways to navigate. **Sizes** compares reference lengths. **Waves** shows wavelength and frequency. **Particles** presents quantum properties without inventing particle diameters.
+Explore 96 scenes with four ways to navigate. **True Scale** projects every reference length at one shared zoom level. **Sizes** compares reference lengths. **Waves** shows wavelength and frequency. **Particles** presents quantum properties without inventing particle diameters.
 
 For offline use, download [the standalone file](https://raw.githubusercontent.com/farikonsec/continuum/main/docs/index.html) as Continuum.html and open it directly in a modern WebGL 2 browser. No server, installation, or network access is required to run the viewer.
+
+## True Scale
+
+[Travel from the whale](https://farikonsec.github.io/continuum/#true/blue-whale) or try [human and garden ant](https://farikonsec.github.io/continuum/#true/human-vs-black-garden-ant), [Earth and Moon](https://farikonsec.github.io/continuum/#true/earth-vs-the-moon) or [coronavirus and gold atom](https://farikonsec.github.io/continuum/#true/sars-cov-2-vs-gold).
+
+Select **True Scale** or press **T**. Scroll down to zoom in, scroll up to zoom out, pinch or use the slider. The plus and minus buttons double and halve the zoom. Drag inside either pane to pan. Press T or Escape to return to Sizes.
+
+- **Travel** moves through all 79 measured and illustrative length references on a continuous logarithmic scale. One subject stays in place as its neighbor changes. Use the arrow keys to step between references, or choose **All scales** to go directly to one.
+- **Pin pair** keeps the two subjects in view as you scroll. Select either name to replace it, or enter True Scale while holding a comparison in Sizes. A link ending in `#true/blue-whale-vs-human` opens a pinned pair directly.
+- **Fit** frames one subject by changing the zoom for both. **Fit both** or R brings both references back into frame. V switches between Travel and Pin pair.
+- The two grids have identical spacing. The center scale bar represents 80 CSS pixels. Each pane reports its full reference span in pixels even when the edges are cropped. Below one CSS pixel the renderer suppresses the subject. At extreme close-ups it also suppresses geometry beyond the useful numerical range of the graphics pipeline. Select the message to refocus the pair on that subject.
+- The WebAssembly function `project` multiplies the catalogue length by the current pixel density using 64-bit arithmetic. The scale refers to the labelled measurement axis, such as an elephant’s shoulder height. Artistic details, perspective within the original illustrations, diffuse boundaries and light effects are approximate. The cosmic views use present-day distances. Waves and particles without measured diameters remain separate.
 
 ## Explore
 
@@ -39,7 +51,7 @@ npm ci
 npm run build
 ```
 
-The build assembles continuum.wat to continuum.wasm with WABT, then embeds the module, Earth and Jupiter textures, shaders, and controls in dist/Continuum.html. To run the optional browser tests with Google Chrome installed, run `npm test`. The tests use Playwright in headless mode and save a phone-sized capture in dist. The published page is the same standalone file. Run `npm run pages` to rebuild `docs/index.html` for GitHub Pages. Run `node run-all.mjs` to step through every scene with sound enabled using an accelerated test clock.
+The build assembles continuum.wat to continuum.wasm with WABT, then embeds the module, Earth and Jupiter textures, shaders, and controls in dist/Continuum.html. To run the optional browser tests with Google Chrome installed, run `npm test`. Run `node true-scale.test.mjs` to check all 3,081 length ratios at three zoom levels, render every True Scale stop, and test mouse, keyboard and touch controls. The tests use Playwright in headless mode and save a phone-sized capture in dist. The published page is the same standalone file. Run `npm run pages` to rebuild `docs/index.html` for GitHub Pages. Run `node run-all.mjs` to step through every scene with sound enabled using an accelerated test clock.
 
 ## Implementation
 

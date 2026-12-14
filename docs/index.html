@@ -216,6 +216,87 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
 @media(min-width:900px) and (min-height:620px){.together .zoom{visibility:visible}}
 @media(min-width:671px) and (max-width:870px) and (min-height:610px){.multiple{top:calc(var(--label) + 19px)}}
 @media(max-height:710px) and (max-width:670px){#hold{bottom:95px}#stage .subject{gap:2px}#stage .subject i{margin:0}.multiple{top:calc(4vh + 112px)}}
+#trueToggle{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#trueToggle:before{content:"";width:15px;height:8px;border:1px solid currentColor;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 3px,currentColor 3px 4px) top left/100% 4px no-repeat}
+.trueMode :is(.row,footer,.zoom,#humanRuler,#tinyPerson,#tune,#expand,#versus,#stage,.shade){display:none!important}
+.trueMode #hud{background:linear-gradient(#06101ce8,transparent 23%,transparent 73%,#06101ce8)}
+#trueView{position:absolute;inset:0;--top:calc(4vh + 63px);--base:clamp(85px,13vh,132px)}
+.trueHead,#trueTools,#scaleFoot{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
+.trueHead{top:var(--top);gap:4px;padding:3px;border-radius:24px;border:var(--line);background:#0b121dc4}
+.trueHead button,#trueTools button,.fitOne,.locator{font-size:13px;padding:8px 15px;white-space:nowrap}
+.trueHead button[aria-pressed=true]{background:#ffffff1d;color:white}
+.trueHead button[aria-pressed=false]{color:#a5afc0}
+#optics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:absolute;inset:calc(var(--top) + 50px) var(--pad) var(--base);gap:2px}
+.optic{--tint:#91daff;position:relative;display:grid;grid-template-rows:min-content 1fr min-content;min-height:0;text-align:center;padding-inline:2%;background:radial-gradient(ellipse at center,transparent 49%,#438acf09 100%);border-block:1px solid #99bed322}
+.optic+.optic{--tint:var(--gold);border-left:1px solid #99bed32b}
+.opticTitle{padding-top:10px;min-width:0}
+.opticTitle label{display:inline-flex;align-items:center;position:relative;pointer-events:auto;max-width:calc(100% - 95px)}
+.opticTitle label:after{content:'';border:solid var(--tint);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);width:6px;height:6px;position:absolute;right:6px;pointer-events:none}
+.opticTitle select{cursor:pointer;appearance:none;color:white;background:transparent;border:0;font:400 clamp(19px,2.25vw,36px) -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.04em;padding:3px 22px 3px 4px;text-align:center;text-align-last:center;field-sizing:content;max-width:100%;border-radius:8px;text-overflow:ellipsis}
+.opticTitle select:hover,.fitOne:hover,.locator:hover,#trueTools button:hover{background-color:#ffffff17}
+.opticTitle option{background:#101926;color:white;font-size:15px}
+.opticTitle div{font-size:15px;color:var(--tint);margin:4px 0;font-variant-numeric:tabular-nums}
+.opticTitle span{font-size:13px;color:#b9c3cf}
+.glass{position:relative;display:grid;place-items:center;min-height:0}
+.glass:has(.locator:not([hidden])){background:radial-gradient(ellipse farthest-side,#17334a59,transparent)}
+.locator,.fitOne,#trueTools button{border:var(--line);background:#0d1723bb}
+.locator{color:var(--tint);border-style:dashed}
+.fitOne{position:absolute;right:3%;top:15px;font-size:12px;padding:6px 13px}
+.measured{display:flex;align-items:center;flex-direction:column;justify-content:center;height:54px;color:var(--tint);font:12px ui-monospace,Menlo,monospace;gap:7px}
+.measured i,#physicalBar:before{display:block;position:relative;box-sizing:border-box;height:10px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;border-inline:1px solid}
+.measured i.clipped{border:0;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px) center/100% 1px no-repeat}
+.measured i.clipped:before,.measured i.clipped:after{content:"";position:absolute;top:1px;left:0;width:7px;height:7px;transform:rotate(45deg);border:solid;border-width:0 0 1px 1px}
+.measured i.clipped:after{left:auto;right:0;transform:rotate(225deg)}
+#trueTools,#scaleFoot{width:calc(100% - 2*var(--pad));max-width:1230px}
+#trueTools{gap:18px;bottom:calc(var(--base) * .18)}
+#trueTools button{font-size:21px;height:37px;min-width:37px;padding:0 8px}
+#trueTools #fitBoth{font-size:13px;padding:0 18px;color:var(--gold)}
+#logRail{flex:1;position:relative;pointer-events:auto}
+#logZoom{cursor:ew-resize;display:block;margin:0;width:100%;appearance:none;background:linear-gradient(to right,#eeb474 var(--fill),#536072 var(--fill)) center/100% 2px no-repeat;height:30px;accent-color:var(--gold)}
+#logZoom::-webkit-slider-thumb{appearance:none;background:var(--gold);border-radius:50%;width:14px;height:14px;border:3px solid #3e2c1d;box-shadow:0 0 0 1px var(--gold)}
+#logMarks{position:absolute;inset:0 7px;pointer-events:none}
+#logMarks i{position:absolute;height:5px;width:1px;top:calc(50% + 7px);background:#b5c8d688}
+#scaleFoot{bottom:calc(var(--base) * .63);justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+#lensHint,#lensRatio small{color:#adbdcc;font-size:12px}
+#physicalBar{position:absolute;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+#physicalBar:before{content:'';width:80px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,repeating-linear-gradient(to right,currentColor 0 1px,transparent 1px 20px) center/100% 5px no-repeat}
+#physicalBar sup{margin-left:-11px;align-self:flex-start}
+#lensRatio{color:var(--gold)}
+@media(max-width:1260px){#modes{top:calc(100% + 12px)}#trueView{--top:calc(4vh + 111px)}}
+@media(max-width:940px){#lensHint{display:none}#physicalBar{position:static;transform:none}#trueTools{gap:9px}.opticTitle div{font-size:13px}.opticTitle span{font-size:11px}}
+@media(max-width:850px){#modes{top:calc(100% + 21px)}}
+@media(max-width:700px) and (orientation:portrait){
+ #trueView{--base:84px;--top:calc(4vh + 98px)}
+ #optics{grid-template-columns:100%;grid-template-rows:1fr 1fr;inset:calc(var(--top) + 38px) 12px var(--base)}
+ .optic+.optic{border-left:none}
+ .opticTitle{padding-top:5px}.opticTitle div{margin:0}
+ .opticTitle select{font-size:17px}
+ .fitOne{top:7px;padding:4px 10px}
+ .measured{height:32px;font-size:10px;gap:3px}.measured i{height:6px}
+ .trueHead button,#trueTools #fitBoth,.locator{font-size:12px;padding:5px 11px}
+ #trueTools{bottom:8px}#trueTools button{height:32px;min-width:32px}
+ #scaleFoot{font-size:11px}#lensRatio small{display:none}
+ #physicalBar{gap:6px}#physicalBar sup{margin-left:-6px}
+}
+@media(max-width:440px){#modes button{padding-inline:11px}#trueToggle:before{display:none}}
+@media(max-width:355px){#modes button{padding-inline:8px;font-size:11px}}
+@media(max-height:610px) and (orientation:landscape){
+ #trueView{--top:54px;--base:65px}#modes{top:0;left:0;transform:none}.brand{visibility:hidden}
+ #modes button{padding:6px 8px}.trueHead button{padding:4px 10px;font-size:11px}#optics{top:88px}
+ .opticTitle{padding:3px}.opticTitle select{font-size:16px}.opticTitle div{margin:0;font-size:12px}.fitOne{top:6px;padding:4px 8px}
+ .measured{height:29px;font-size:10px;gap:2px}#trueTools{bottom:4px}#trueTools button{height:28px;min-width:28px}
+ .locator{font-size:11px;padding:5px 8px}#scaleFoot{font-size:11px}
+}
+
+.glass:before,.glass:after{content:'';position:absolute;inset:0;pointer-events:none;--size:var(--coarse);background:linear-gradient(90deg,transparent calc(50% - .5px),#bdd8f9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#bdd8f9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px));background-size:var(--size) var(--size);background-position:center;opacity:var(--strong)}
+.glass:after{--size:var(--fine);opacity:var(--faint)}
+.opticTitle div{line-height:20px;height:20px;white-space:nowrap}
+.opticTitle label{height:clamp(34px,3.4vw,49px)}
+@media(max-width:700px) and (orientation:portrait),(max-height:610px) and (orientation:landscape){.opticTitle label{height:26px}.opticTitle div{line-height:16px;height:16px}}
+@media(max-width:710px) and (orientation:landscape){.brand{display:none}header{justify-content:flex-end}#modes button{padding-inline:7px}#trueToggle:before{display:none}}
+@media(max-width:550px) and (orientation:landscape){.group button span,#freeze{display:none}.group{gap:3px}#modes button{font-size:10px;padding-inline:5px}}
+@media(max-width:700px) and (orientation:portrait) and (max-height:710px){#trueView{--top:calc(4vh + 96px)}.trueMode #modes{top:calc(100% + 16px)}.opticTitle label{height:22px}.measured{height:26px}}
+@media(max-width:660px){.opticTitle span{font-size:10px}.opticTitle div{font-size:12px}.opticTitle label{max-width:calc(100% - 82px)}}
 </style></head>
 <body>
 <canvas id="view" aria-label="3D scale explorer. Scroll to zoom. Drag to orbit."></canvas>
@@ -223,7 +304,7 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
 <div id="hud">
 <header>
  <div class="brand"><svg viewBox="0 0 44 44"><g transform="rotate(-35 22 22)"><circle cx="22" cy="22" r="15.8"/><ellipse cx="22" cy="22" rx="21.7" ry="7"/><ellipse cx="22" cy="22" rx="15.8" ry="11.6"/><circle cx="22" cy="22" r="2.5" fill="currentColor" stroke="none"/></g></svg>CONTINUUM</div>
- <nav id="modes" aria-label="Explore"><button>Sizes</button><button>Waves</button><button>Particles</button></nav>
+ <nav id="modes" aria-label="Explore"><button>Sizes</button><button>Waves</button><button>Particles</button><button id="trueToggle" title="True Scale (T)">True Scale</button></nav>
  <div class="group">
  <button class="pill" id="index" aria-label="All scales" title="All scales (I)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All scales</span></button>
  <button class="pill" id="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M15.5 8.5q3 3.5 0 7M18.5 5q6 7 0 14"/><path id="silent" d="m16 10 5 5m0-5-5 5"/></svg><span id="soundText">Sound off</span></button>
@@ -231,6 +312,17 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
  <button class="circle" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
  </div>
 </header>
+<section id="trueView" aria-label="True Scale" hidden>
+ <div class="trueHead"><button id="travel" aria-pressed="true">Travel</button><button id="pin" aria-pressed="false">Pin pair</button></div>
+ <div id="optics"></div>
+ <div id="trueTools">
+  <button id="outScale" title="Zoom out (−)" aria-label="Zoom out">−</button>
+  <div id="logRail"><input id="logZoom" type="range" step="any" aria-label="True scale zoom"><div id="logMarks"></div></div>
+  <button id="inScale" title="Zoom in (+)" aria-label="Zoom in">+</button>
+  <button id="fitBoth" title="Fit both subjects (R)">Fit both</button>
+ </div>
+ <div id="scaleFoot"><span id="lensHint">Scroll or pinch to zoom · Drag to pan</span><span id="physicalBar"></span><span id="lensRatio"></span></div>
+</section>
 <button id="versus" hidden title="Reopen the last comparison (V)"><svg viewBox="0 0 24 24"><path d="M3 5v14m18-14v14M6 12h12m-3-3 3 3-3 3M9 9l-3 3 3 3"/></svg>Compare with <span id="vsName"></span></button>
 <section id="stage" hidden aria-label="Length comparison">
  <button id="leftItem" class="subject"><i></i><b></b><span></span><small></small></button>
@@ -257,7 +349,7 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
 <div id="rail" role="slider" aria-label="Zoom from cosmic to subatomic" aria-valuemin="0" aria-valuemax="80" tabindex="0"><div id="track"></div><div id="cursor"></div><div id="tip" hidden></div></div>
 </footer></div>
 <dialog id="menu"><button aria-label="Close" class="close circle">✕</button><div class="micro">Continuum</div><h2>All scales</h2><input id="find" type="search" placeholder="Search objects, waves and particles" aria-label="Search the catalogue"><div id="filters"></div><small id="resultCount"></small><div id="list"></div><p id="empty" hidden>No matches. Try another category or a shorter search.</p></dialog>
-<dialog id="detail"><button aria-label="Close" class="close circle">✕</button><div class="micro" id="category"></div><h2 id="heading"></h2><p id="description"></p><small id="note"></small><hr><small>Scroll or pinch to zoom. Drag to orbit. Use ← and → for adjacent views, Space for the tour, R to recenter, S for sound, C for human scale, V to compare the previous view, M to freeze motion, and H to hide or show controls. Double-click the scene to toggle controls.</small></dialog>
+<dialog id="detail"><button aria-label="Close" class="close circle">✕</button><div class="micro" id="category"></div><h2 id="heading"></h2><p id="description"></p><small id="note"></small><hr><small>Scroll or pinch to zoom. Drag to orbit. Use ← and → for adjacent views, Space for the tour, R to recenter, S for sound, C for human scale, V to compare the previous view, T for True Scale, M to freeze motion, and H to hide or show controls. Double-click the scene to toggle controls.</small></dialog>
 <dialog id="comparison"><button aria-label="Close" class="close circle">✕</button>
 <div class="micro">Size comparison</div><h2 id="compareTitle"></h2><div id="measure"></div>
 <div id="relative"></div><div id="diagram"><svg class="man" viewBox="0 0 34 62" aria-hidden="true"><circle cx="17" cy="5" r="4.5"/><path d="M14 10Q17 11 20 10L26 13Q28 14 28 17L31 32Q30 35 28 33L24 18L23 31L22 59Q21 62 18.8 60L17 36L15 60Q13 62 12 59L10.8 31L10 18L6 33Q4 35 3 32L6 16Q6.4 13.3 9 12Z"/></svg><div class="levels"><span id="scaleCaption"></span><div id="ladder"></div><small id="decades"></small></div></div>
@@ -272,7 +364,7 @@ window.addEventListener('error',()=>{document.getElementById('failure').hidden=f
 'use strict';
 const $=s=>document.getElementById(s), canvas=$('view'), gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:false});
 const bytes=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
-const engine=new WebAssembly.Instance(new WebAssembly.Module(bytes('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')),{math:Math}).exports;
+const engine=new WebAssembly.Instance(new WebAssembly.Module(bytes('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')),{math:Math}).exports;
 let clock=0,frame=0,last=0,quality=1,still=false,playing=false;
 let interval=0,measure=0;
 function adapt(delta){
@@ -1278,7 +1370,7 @@ function uniforms(p,id){
  gl.uniform2f(loc(p,'offset'),plane.x,plane.y);
  gl.uniform2f(loc(p,'res'),canvas.width,canvas.height);
  gl.uniform1i(loc(p,'scene'),renderIDs[id]);gl.uniform1f(loc(p,'expansion'),expansion);
- for(let [name,x] of Object.entries({zoom:plane.z,gain:plane.g,paired:plane.blend,t:clock,horizon:epoch(expansion)[2],phase:wavePhase,bandPosition:Number($('dial').value),frequency:waveFrequency,weight:engine.weight(id),pitch:engine.pitch.value*(1.-plane.blend),yaw:engine.yaw.value*(1.-plane.blend)}))gl.uniform1f(loc(p,name),x);
+ for(let [name,x] of Object.entries({exact:lens?1:0,zoom:plane.z,gain:plane.g,paired:plane.blend,t:clock,horizon:epoch(expansion)[2],phase:wavePhase,bandPosition:Number($('dial').value),frequency:waveFrequency,weight:engine.weight(id),pitch:engine.pitch.value*(1.-plane.blend),yaw:engine.yaw.value*(1.-plane.blend)}))gl.uniform1f(loc(p,name),x);
 }
 const groups=["Cosmos","Galaxies","Stars","Worlds","Everyday","Life","Nano","Atoms","Particles"];
 const baseCatalogue=[
@@ -1797,7 +1889,7 @@ layout(location=0) in vec3 pos;
 layout(location=1) in vec2 attr;
 uniform int scene;uniform float expansion,horizon;
 uniform float t,zoom,yaw,pitch,weight;
-uniform vec2 res,offset;uniform float gain,paired;
+uniform vec2 res,offset;uniform float gain,paired,exact;
 out vec3 hue;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 void main(){
@@ -1882,9 +1974,10 @@ void main(){
   size=1.3+1.6*pow(brightness,5.);
  }
  if(scene==11||(scene>=70&&scene<=75))hue*=.92+.87*cos(float(gl_VertexID)*2.39996+t*(1.8+3.*attr.x));
- float perspective=scene==14||scene==30?1.:1./max(.12,1.-p.z*.81*zoom);
+ float perspective=exact>.5||scene==14||scene==30?1.:1./max(.12,1.-p.z*.81*zoom);
  gl_Position=vec4(p.xy*zoom*scale*2./res*perspective+vec2(0.,.12)+offset,0.,1.);
  gl_PointSize=clamp(size*scale/805.*pow(perspective*zoom,.62),1.3,20.);
+ if(exact>.5)gl_PointSize=min(gl_PointSize,max(1.,zoom*scale*.018));
  hue*=gain*mix(1.,1.-smoothstep(.31,.47,length(p.xy)),paired);
 }`,`#version 300 es
 precision highp float;
@@ -2064,12 +2157,12 @@ speaker.onclick=async()=>{
  }catch(err){$('soundText').textContent='Unavailable';console.warn(err)}
 };
 
-function scoreFrame(x,dt){
+function scoreFrame(x,dt,subject=current){
  if(!score||muted||document.hidden)return;
  const s=score,now=s.ctx.currentTime;
  const speed=s.prev<0?0:Math.min(1,Math.abs(x-s.prev)/Math.max(dt,.016)*.53);
  const dir=x<s.prev?-1:1;s.prev=x;
- const section=catalogue[current][2];
+ const section=catalogue[subject][2];
  const group=section<2?0:section<4?1:section<6?2:3;
  s.group=group;
  s.tone.frequency.setTargetAtTime(123+310*x/LAST+speed*(dir>0?490:224),now,.29);
@@ -2078,15 +2171,221 @@ function scoreFrame(x,dt){
  while(s.next<now+.54){
   s.beat(s.step,s.next,group);s.next+=60/72/2;s.step=(s.step+1)%128;
  }
- if(s.idx!==current&&now-s.lastNote>1.8){
+ if(s.idx!==subject&&now-s.lastNote>1.8){
   const chord=s.chords[Math.floor(((s.step+126)%128)/8)];
   s.note(chord[dir>0?5:3],now+.07,.032,3.14,dir*.54);
-  s.idx=current;s.lastNote=now;
+  s.idx=subject;s.lastNote=now;
  }
 }
 document.addEventListener('visibilitychange',()=>{
  if(score&&!muted)score.master.gain.setTargetAtTime(document.hidden?0:volume(),score.ctx.currentTime,.12);
 });
+
+// Both viewports use the same orthographic camera in CSS pixels per metre.
+// Model coordinates need calibration because the artwork usually fills its frame.
+let lens=null;
+const truePanels=[];
+const calibratedSpan={
+ 0:.75,1:.57,2:.386,8:.488,9:.636,10:.336,11:.52,12:.59,15:.72,16:.68,17:.59,19:.3367,26:.58,
+ 30:.78,31:.582,32:.618,33:.422,34:.62,35:.64,50:.44,51:.565,52:.427,57:.474,59:.527,60:.527,
+ 61:.192,65:.44,66:.346,67:.44,68:.288,69:.472,90:.768,91:.408,92:.52,93:.549,94:.526,95:.544
+};
+function trueSpan(i){
+ const id=renderIDs[i];
+ if(id===14)return .572;
+ return calibratedSpan[id]??modelSpan[id]??.504;
+}
+function initTrueScale(){
+ for(let j=0;j<2;j++){
+  const pane=document.createElement('section');
+  pane.className='optic';
+  pane.innerHTML='<div class="opticTitle"><label><select aria-label="Subject '+(j+1)+'"></select></label><div></div></div><div class="glass"><button class="locator" hidden></button></div><div class="measured"><i></i><span></span></div><button class="fitOne">Fit</button>';
+  $('optics').append(pane);
+  const get=s=>pane.querySelector(s);
+  const p={pane,select:get('select'),length:get('.opticTitle div'),window:get('.glass'),locator:get('.locator'),line:get('.measured i'),status:get('.measured span'),fit:get('.fitOne')};
+  sets[0].forEach((r,i)=>p.select.add(new Option(r[4],i)));
+  p.select.onchange=()=>{
+   const next=Number(p.select.value),old=lens.pair[j];
+   if(next===lens.pair[1-j])lens.pair[1-j]=old;
+   lens.pair[j]=next;p.select.blur();
+   pinTrue();fitTrue();
+  };
+  p.fit.onclick=p.locator.onclick=()=>{pinTrue();fitTrue(j)};
+  truePanels.push(p);
+ }
+ $('trueToggle').onclick=toggleTrueScale;
+ $('fitBoth').onclick=()=>{pinTrue();fitTrue()};
+ $('pin').onclick=pinTrue;
+ $('travel').onclick=()=>travelTo(closestSubject(lens.camera));
+ $('inScale').onclick=()=>trueZoom(.30103);
+ $('outScale').onclick=()=>trueZoom(-.30103);
+ $('logZoom').oninput=e=>{lens.target=Number(e.target.value);zeroPan()};
+ addEventListener('resize',()=>{if(lens){measureWindows();zeroPan()}});
+}
+function trueNav(selected){
+ [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===selected));
+ document.body.classList.toggle('trueMode',selected===3);
+ $('trueView').hidden=selected!==3;
+}
+function toggleTrueScale(){if(lens)closeTrueScale();else enterTrueScale()}
+function enterTrueScale(){
+ if(lens)return;
+ if(mode)switchMode(0);
+ const pinned=locked||(!$('stage').hidden&&livePair);
+ const pair=pinned?pinned.slice():[Math.min(current,LAST-1),Math.min(current+1,LAST)];
+ setPlay(false);leavePair();
+ lens={pair,pinned:!!pinned,stops:Array.from(lengths,m=>-Math.log10(m)),camera:0,target:0,
+  pan:[[0,0],[0,0]],epoch:expansion,run:expanding,parity:pair[0]%2};
+ // Both cosmology records use their present-day sizes here.
+ expansion=1;expanding=false;
+ trueNav(3);
+ for(const p of truePanels)p.length.innerHTML='&nbsp;';
+ measureWindows();
+ if(pinned){pinTrue();fitTrue()}else travelTo(current);
+ lens.camera=lens.target;
+}
+function closeTrueScale(){
+ const i=lens.pinned?lens.pair.reduce((a,b)=>Math.abs(lens.camera-lens.stops[a])<Math.abs(lens.camera-lens.stops[b])?a:b):closestSubject(lens.camera);
+ const other=lens.pair.find(q=>q!==i);
+ expansion=lens.epoch;expanding=lens.run;lens=null;
+ trueNav(0);engine.seek(i);engine.position.value=i;update(0);
+ prior=other??-1;livePair=null;
+}
+function measureWindows(){
+ for(const p of truePanels)p.box=p.window.getBoundingClientRect();
+ const {width,height}=truePanels[0].box;
+ lens.unit=Math.min(width*.74,height*.82);
+ lens.key='';
+}
+function zeroPan(){lens.pan=[[0,0],[0,0]]}
+function trueRange(){
+ const r=$('logZoom'),L=lens;
+ const q=L.pinned?L.pair.map(i=>L.stops[i]):L.stops;
+ L.lo=Math.min(...q)-1.15;L.hi=Math.max(...q)+1.45;
+ r.min=L.lo;r.max=L.hi;
+ $('pin').setAttribute('aria-pressed',L.pinned);
+ $('travel').setAttribute('aria-pressed',!L.pinned);
+ $('logMarks').replaceChildren();
+ const names=L.pinned?L.pair:[0,at(1),at(4),at(6),HUMAN,at(24),at(12),LAST];
+ for(let i of names){
+  const tick=document.createElement('i');
+  tick.style.left=(L.stops[i]-L.lo)/(L.hi-L.lo)*100+'%';
+  tick.title=scenes[i][0];$('logMarks').append(tick);
+ }
+ L.key='';
+}
+function pinTrue(){
+ lens.pinned=true;trueRange();lens.target=clamp(lens.target,lens.lo,lens.hi);
+}
+function travelTo(i){
+ lens.pinned=false;lens.parity=Math.min(i,LAST-1)%2;
+ trueRange();lens.target=lens.stops[i];zeroPan();
+}
+function closestSubject(q){
+ const s=lens.stops;
+ let i=0;
+ while(i<LAST&&q>(s[i]+s[i+1])/2)i++;
+ return i;
+}
+function trueZoom(delta){
+ lens.target=clamp(lens.target+delta,lens.lo,lens.hi);
+}
+function fitTrue(j){
+ const ids=j===undefined?lens.pair:[lens.pair[j]];
+ lens.target=Math.min(...ids.map(i=>{
+  const wide=({91:1.82,53:1.95,5:2,92:1.23,93:1.23})[renderIDs[i]]??1;
+  return lens.stops[i]-Math.log10(wide);
+ }));
+ zeroPan();
+}
+function panTrue(x,y,dx,dy){
+ for(const [j,p] of truePanels.entries()){
+  const b=p.box;
+  if(x<b.left||x>b.right||y<b.top||y>b.bottom)continue;
+  const s=Math.max(1,p.pixels);
+  lens.pan[j][0]=clamp(lens.pan[j][0]+dx/s,-.95,.95);
+  lens.pan[j][1]=clamp(lens.pan[j][1]+dy/s,-.95,.95);
+ }
+}
+function trueKeys(e,k){
+ if(['s','m','f','i','h'].includes(k)&&e.target.tagName!=='SELECT')return false;
+ if(e.target.tagName==='SELECT'&&k!=='escape')return true;
+ const L=lens;
+ if(k==='escape'){e.preventDefault();if(document.body.classList.contains('hidden'))document.body.classList.remove('hidden');else closeTrueScale();return true}
+ if(k==='v'){L.pinned?travelTo(closestSubject(L.camera)):pinTrue()}
+ if(['arrowright','arrowleft'].includes(k)){
+  const d=k==='arrowright'?1:-1;
+  if(L.pinned)fitTrue(L.pair.indexOf(d>0?Math.max(...L.pair):Math.min(...L.pair)));
+  else L.target=L.stops[clamp(closestSubject(L.target)+d,0,LAST)];
+  zeroPan();
+ }
+ if(['+','=','arrowup'].includes(k))trueZoom(.30103);
+ if(['-','arrowdown'].includes(k))trueZoom(-.30103);
+ if(k==='home'||k==='end'){L.target=k==='home'?L.lo:L.hi;zeroPan()}
+ if(k==='r'){pinTrue();fitTrue()}
+ if(k===' '&&e.target.tagName==='BUTTON')return true;
+ if(['v','arrowright','arrowleft','arrowup','arrowdown','+','=','-','home','end','r',' '].includes(k))e.preventDefault();
+ return true;
+}
+function advanceTrueScale(dt){
+ const L=lens;
+ L.camera+=(L.target-L.camera)*(still?1:1-Math.exp(-dt*11));
+ if(Math.abs(L.target-L.camera)<.00001)L.camera=L.target;
+ if(!L.pinned){
+  let left=0;
+  while(left<LAST-1&&L.camera>=L.stops[left+1])left++;
+  const next=left%2===L.parity?[left,left+1]:[left+1,left];
+  next.forEach((i,j)=>{if(i!==L.pair[j])L.pan[j]=[0,0]});
+  L.pair=next;
+ }
+ if(L.key!==L.pair.join('/')){
+  L.key=L.pair.join('/');
+  const [a,b]=L.pair.map(i=>lengths[i]);
+  $('lensRatio').innerHTML=numberText(Math.max(a/b,b/a))+'× <small>length ratio</small>';
+  truePanels.forEach((p,j)=>{
+   const i=L.pair[j],id=renderIDs[i];
+   p.select.value=i;p.fit.title='Fit '+scenes[i][0];
+   p.length.innerHTML=metric(lengths[i])+' <span>· '+(id===30?'Region span today':id===14?'Diameter today':axes[i])+'</span>';
+  });
+ }
+ const r=$('logZoom');r.value=L.target;
+ // Cross-fade decade grids. The line spacing on both panes is identical.
+ const density=Math.log10(L.unit)+L.camera;
+ const phase=density-Math.floor(density);
+ const coarse=10**(1+phase);
+ const grid=$('optics').style;
+ grid.setProperty('--coarse',coarse*10+'px');
+ grid.setProperty('--fine',coarse+'px');
+ grid.setProperty('--strong',String((1-phase)*.073));
+ grid.setProperty('--faint',String(phase*.073));
+ r.style.setProperty('--fill',100*(L.target-L.lo)/(L.hi-L.lo)+'%');
+ const example=metric(80/L.unit*10**(-L.camera));
+ if($('physicalBar').innerHTML!==example)$('physicalBar').innerHTML=example;
+ r.setAttribute('aria-valuetext',$('physicalBar').textContent+' per 80 screen pixels');
+ const near=closestSubject(L.camera);
+ scoreFrame(near,dt,near);
+}
+function trueLayers(){
+ const L=lens,scale=Math.min(innerHeight,innerWidth*1.1),layers=[];
+ const rx=canvas.width/innerWidth,ry=canvas.height/innerHeight;
+ for(let j=0;j<2;j++){
+  const i=L.pair[j],p=truePanels[j],b=p.box;
+  const px=engine.project(i,L.camera,L.unit);
+  p.pixels=px;
+  const tiny=px<1,far=px>Math.max(b.width,b.height)*4096;
+  p.locator.hidden=!(tiny||far);
+  if(tiny||far)p.locator.textContent=tiny?'Below 1 px · Zoom in':'Beyond view · Zoom out';
+  const full=px<=b.width*.89;
+  p.line.style.width=Math.min(px,b.width*.89)+'px';
+  p.line.hidden=tiny;p.line.classList.toggle('clipped',!full);
+  p.status.innerHTML=numberText(px)+' px'+(!full?' · full span':'');
+  if(tiny||far)continue;
+  const x=b.left+b.width/2+L.pan[j][0]*px,y=b.top+b.height/2+L.pan[j][1]*px;
+  const clip=[Math.round(b.left*rx),Math.round((innerHeight-b.bottom)*ry),Math.round(b.width*rx),Math.round(b.height*ry)];
+  layers.push({i,x:2*x/innerWidth-1,y:.88-2*y/innerHeight,z:px/(trueSpan(i)*scale),g:1,blend:1,clip});
+ }
+ return layers;
+}
 
 const rail=$('rail'),cursor=$('cursor'),tip=$('tip'),play=$('play'),menu=$('menu'),detail=$('detail');
 let prior=-1,trip=null,locked=null;
@@ -2131,14 +2430,18 @@ function makeRail(){
  tip.hidden=true;
 }
 function switchMode(m,id=lastVisited[m]){
+ if(lens)closeTrueScale();
  if(current>=0)lastVisited[mode]=renderIDs[current];
  leavePair();prior=-1;setPlay(false);bindSet(m,id);makeRail();current=-1;update(0);
 }
-[...$('modes').children].forEach((b,m)=>b.onclick=()=>{if(m!==mode)switchMode(m)});
+[...$('modes').children].slice(0,3).forEach((b,m)=>b.onclick=()=>{
+ if(lens&&m===0){closeTrueScale();return}
+ if(m!==mode)switchMode(m);
+});
 records.forEach((r,i)=>{
  let item=document.createElement('button');item.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+r[4];
  item.dataset.group=groups[r[2]];item.dataset.id=r[0];item.title=captions[r[0]];
- item.onclick=()=>{menu.close();const m=sets.findIndex(set=>set.includes(r));if(m!==mode)switchMode(m,r[0]);else{engine.reset();go(at(r[0]))}};
+ item.onclick=()=>{menu.close();const m=sets.findIndex(set=>set.includes(r));if(lens&&m===0){travelTo(at(r[0]));return}if(m!==mode)switchMode(m,r[0]);else{engine.reset();go(at(r[0]))}};
  $('list').appendChild(item);items.push(item);
 });
 let demoAudio,demoTone;
@@ -2387,6 +2690,7 @@ window.addEventListener('wheel',e=>{
  if(menu.open||detail.open||comparePanel.open)return;
  e.preventDefault();
  let dir=e.deltaY*(e.deltaMode?18:1);
+ if(lens){trueZoom(clamp(dir*(e.ctrlKey?-.0038:.0015),-.32,.32));return}
  if(dir)go(engine.target.value+clamp(dir*(e.ctrlKey?-.017:.0024),-.56,.56),false);
 },{passive:false});
 const fingers=new Map();
@@ -2395,6 +2699,11 @@ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);fingers.set(e.poi
 canvas.onpointermove=e=>{
  let a=fingers.get(e.pointerId);if(!a)return;
  let old=fingers.size===2?dist():0;fingers.set(e.pointerId,e);
+ if(lens){
+  if(old>1)trueZoom(Math.log10(Math.max(1,dist())/old));
+  else panTrue(a.x,a.y,e.x-a.x,e.y-a.y);
+  return
+ }
  if(old>1){go(engine.target.value+Math.log(Math.max(1,dist())/old)*.73,false)}
  else engine.orbit((e.x-a.x)*.007,(e.y-a.y)*.005);
 };
@@ -2409,6 +2718,8 @@ window.addEventListener('keydown',e=>{
  if(e.target.type==='range'&&e.key.startsWith('Arrow'))return;
  if(menu.open||detail.open||comparePanel.open||e.altKey||e.ctrlKey||e.metaKey)return;
  let k=e.key.toLowerCase();
+ if(k==='t'){e.preventDefault();toggleTrueScale();return}
+ if(lens&&trueKeys(e,k))return;
  const actions={s:()=>$('sound').click(),c:()=>$(mode?'info':'compare').click(),arrowleft:()=>step(-1),arrowright:()=>step(1),arrowup:()=>step(1),arrowdown:()=>step(-1),'+':()=>go(engine.target.value+.12),'=':()=>go(engine.target.value+.12),'-':()=>go(engine.target.value-.12),home:()=>go(0),end:()=>go(LAST),' ':()=>play.click(),r:()=>$('home').click(),i:()=>$('index').click(),m:()=>$('freeze').click(),f:()=>$('full').click(),h:toggleUI,escape:()=>document.body.classList.remove('hidden')};
  if(k==='escape'&&locked){focusPair(current);return}
  if(k==='v'&&!mode&&(prior>=0||livePair)){hold();return}
@@ -2418,14 +2729,17 @@ window.addEventListener('keydown',e=>{
 function openFragment(){
  const slug=location.hash.slice(1).toLowerCase();
  if(!slug)return;
- const [match,other]=slug.split('-vs-').map(part=>records.find(r=>r[4].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')===part));
+ const exact=slug==='true'||slug.startsWith('true/');
+ if(slug==='true'){enterTrueScale();return}
+ const [match,other]=slug.replace(/^true\//,'').split('-vs-').map(part=>records.find(r=>r[4].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')===part));
  if(!match)return;
  switchMode(sets.findIndex(set=>set.includes(match)),match[0]);
  if(!mode&&other&&other!==match&&at(other[0])>=0){
   prior=at(other[0]);locked=[current,prior];
  }
+ if(exact&&!mode)enterTrueScale();
 }
-addEventListener('hashchange',openFragment);openFragment();
+addEventListener('hashchange',openFragment);
 
 // A single pixel scale for two reference lengths. The object meshes have
 // different framing and sometimes different measurement axes.
@@ -2552,18 +2866,22 @@ function compose(){
  });
 }
 
+initTrueScale();openFragment();
 function draw(ms){
  const dt=Math.min(.1,(ms-last)*.001);adapt((ms-last)*.001);last=ms;
  if(!still)clock+=dt;
- update(dt);
+ if(lens)advanceTrueScale(dt);else update(dt);
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
  gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
- for(plane of compose()){
+ if(lens)gl.enable(gl.SCISSOR_TEST);
+ for(plane of lens?trueLayers():compose()){
+  if(lens)gl.scissor(...plane.clip);
   const id=plane.i;
   uniforms(visual,id);
   gl.drawArrays(gl.TRIANGLES,0,3);
   if(renderIDs[id]>=90)drawLife(id);else drawPoints(id);
  }
+ if(lens)gl.disable(gl.SCISSOR_TEST);
  gl.disable(gl.BLEND);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  unit(0,T,target);gl.generateMipmap(T);

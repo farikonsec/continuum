@@ -52,6 +52,12 @@
  (func (export "compare") (param $i i32)(param $height f64)(result f64)
   local.get $i call $length local.get $height f64.div
   local.get $height local.get $i call $length f64.div f64.max)
+ ;; True Scale. The camera coordinate is -log10(metres per reference span).
+ ;; A single camera sets the projected span for every subject in the pair.
+ ;; Keep the entire calculation in f64, even across 62 orders of magnitude.
+ (func (export "project") (param $i i32)(param $camera f64)(param $pixels f64)(result f64)
+  local.get $camera f64.const 2.302585092994046 f64.mul call $exp
+  local.get $i call $length f64.mul local.get $pixels f64.mul)
  ;; Common ruler for the two visible references, with no minimum size.
  (func (export "sharedSpan") (param $pixels f64)(param $long f64)(param $short f64)(result f64)
   local.get $short local.get $long f64.div local.get $pixels f64.mul)

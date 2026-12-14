@@ -216,6 +216,87 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
 @media(min-width:900px) and (min-height:620px){.together .zoom{visibility:visible}}
 @media(min-width:671px) and (max-width:870px) and (min-height:610px){.multiple{top:calc(var(--label) + 19px)}}
 @media(max-height:710px) and (max-width:670px){#hold{bottom:95px}#stage .subject{gap:2px}#stage .subject i{margin:0}.multiple{top:calc(4vh + 112px)}}
+#trueToggle{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#trueToggle:before{content:"";width:15px;height:8px;border:1px solid currentColor;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 3px,currentColor 3px 4px) top left/100% 4px no-repeat}
+.trueMode :is(.row,footer,.zoom,#humanRuler,#tinyPerson,#tune,#expand,#versus,#stage,.shade){display:none!important}
+.trueMode #hud{background:linear-gradient(#06101ce8,transparent 23%,transparent 73%,#06101ce8)}
+#trueView{position:absolute;inset:0;--top:calc(4vh + 63px);--base:clamp(85px,13vh,132px)}
+.trueHead,#trueTools,#scaleFoot{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
+.trueHead{top:var(--top);gap:4px;padding:3px;border-radius:24px;border:var(--line);background:#0b121dc4}
+.trueHead button,#trueTools button,.fitOne,.locator{font-size:13px;padding:8px 15px;white-space:nowrap}
+.trueHead button[aria-pressed=true]{background:#ffffff1d;color:white}
+.trueHead button[aria-pressed=false]{color:#a5afc0}
+#optics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:absolute;inset:calc(var(--top) + 50px) var(--pad) var(--base);gap:2px}
+.optic{--tint:#91daff;position:relative;display:grid;grid-template-rows:min-content 1fr min-content;min-height:0;text-align:center;padding-inline:2%;background:radial-gradient(ellipse at center,transparent 49%,#438acf09 100%);border-block:1px solid #99bed322}
+.optic+.optic{--tint:var(--gold);border-left:1px solid #99bed32b}
+.opticTitle{padding-top:10px;min-width:0}
+.opticTitle label{display:inline-flex;align-items:center;position:relative;pointer-events:auto;max-width:calc(100% - 95px)}
+.opticTitle label:after{content:'';border:solid var(--tint);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);width:6px;height:6px;position:absolute;right:6px;pointer-events:none}
+.opticTitle select{cursor:pointer;appearance:none;color:white;background:transparent;border:0;font:400 clamp(19px,2.25vw,36px) -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.04em;padding:3px 22px 3px 4px;text-align:center;text-align-last:center;field-sizing:content;max-width:100%;border-radius:8px;text-overflow:ellipsis}
+.opticTitle select:hover,.fitOne:hover,.locator:hover,#trueTools button:hover{background-color:#ffffff17}
+.opticTitle option{background:#101926;color:white;font-size:15px}
+.opticTitle div{font-size:15px;color:var(--tint);margin:4px 0;font-variant-numeric:tabular-nums}
+.opticTitle span{font-size:13px;color:#b9c3cf}
+.glass{position:relative;display:grid;place-items:center;min-height:0}
+.glass:has(.locator:not([hidden])){background:radial-gradient(ellipse farthest-side,#17334a59,transparent)}
+.locator,.fitOne,#trueTools button{border:var(--line);background:#0d1723bb}
+.locator{color:var(--tint);border-style:dashed}
+.fitOne{position:absolute;right:3%;top:15px;font-size:12px;padding:6px 13px}
+.measured{display:flex;align-items:center;flex-direction:column;justify-content:center;height:54px;color:var(--tint);font:12px ui-monospace,Menlo,monospace;gap:7px}
+.measured i,#physicalBar:before{display:block;position:relative;box-sizing:border-box;height:10px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;border-inline:1px solid}
+.measured i.clipped{border:0;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px) center/100% 1px no-repeat}
+.measured i.clipped:before,.measured i.clipped:after{content:"";position:absolute;top:1px;left:0;width:7px;height:7px;transform:rotate(45deg);border:solid;border-width:0 0 1px 1px}
+.measured i.clipped:after{left:auto;right:0;transform:rotate(225deg)}
+#trueTools,#scaleFoot{width:calc(100% - 2*var(--pad));max-width:1230px}
+#trueTools{gap:18px;bottom:calc(var(--base) * .18)}
+#trueTools button{font-size:21px;height:37px;min-width:37px;padding:0 8px}
+#trueTools #fitBoth{font-size:13px;padding:0 18px;color:var(--gold)}
+#logRail{flex:1;position:relative;pointer-events:auto}
+#logZoom{cursor:ew-resize;display:block;margin:0;width:100%;appearance:none;background:linear-gradient(to right,#eeb474 var(--fill),#536072 var(--fill)) center/100% 2px no-repeat;height:30px;accent-color:var(--gold)}
+#logZoom::-webkit-slider-thumb{appearance:none;background:var(--gold);border-radius:50%;width:14px;height:14px;border:3px solid #3e2c1d;box-shadow:0 0 0 1px var(--gold)}
+#logMarks{position:absolute;inset:0 7px;pointer-events:none}
+#logMarks i{position:absolute;height:5px;width:1px;top:calc(50% + 7px);background:#b5c8d688}
+#scaleFoot{bottom:calc(var(--base) * .63);justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+#lensHint,#lensRatio small{color:#adbdcc;font-size:12px}
+#physicalBar{position:absolute;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+#physicalBar:before{content:'';width:80px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,repeating-linear-gradient(to right,currentColor 0 1px,transparent 1px 20px) center/100% 5px no-repeat}
+#physicalBar sup{margin-left:-11px;align-self:flex-start}
+#lensRatio{color:var(--gold)}
+@media(max-width:1260px){#modes{top:calc(100% + 12px)}#trueView{--top:calc(4vh + 111px)}}
+@media(max-width:940px){#lensHint{display:none}#physicalBar{position:static;transform:none}#trueTools{gap:9px}.opticTitle div{font-size:13px}.opticTitle span{font-size:11px}}
+@media(max-width:850px){#modes{top:calc(100% + 21px)}}
+@media(max-width:700px) and (orientation:portrait){
+ #trueView{--base:84px;--top:calc(4vh + 98px)}
+ #optics{grid-template-columns:100%;grid-template-rows:1fr 1fr;inset:calc(var(--top) + 38px) 12px var(--base)}
+ .optic+.optic{border-left:none}
+ .opticTitle{padding-top:5px}.opticTitle div{margin:0}
+ .opticTitle select{font-size:17px}
+ .fitOne{top:7px;padding:4px 10px}
+ .measured{height:32px;font-size:10px;gap:3px}.measured i{height:6px}
+ .trueHead button,#trueTools #fitBoth,.locator{font-size:12px;padding:5px 11px}
+ #trueTools{bottom:8px}#trueTools button{height:32px;min-width:32px}
+ #scaleFoot{font-size:11px}#lensRatio small{display:none}
+ #physicalBar{gap:6px}#physicalBar sup{margin-left:-6px}
+}
+@media(max-width:440px){#modes button{padding-inline:11px}#trueToggle:before{display:none}}
+@media(max-width:355px){#modes button{padding-inline:8px;font-size:11px}}
+@media(max-height:610px) and (orientation:landscape){
+ #trueView{--top:54px;--base:65px}#modes{top:0;left:0;transform:none}.brand{visibility:hidden}
+ #modes button{padding:6px 8px}.trueHead button{padding:4px 10px;font-size:11px}#optics{top:88px}
+ .opticTitle{padding:3px}.opticTitle select{font-size:16px}.opticTitle div{margin:0;font-size:12px}.fitOne{top:6px;padding:4px 8px}
+ .measured{height:29px;font-size:10px;gap:2px}#trueTools{bottom:4px}#trueTools button{height:28px;min-width:28px}
+ .locator{font-size:11px;padding:5px 8px}#scaleFoot{font-size:11px}
+}
+
+.glass:before,.glass:after{content:'';position:absolute;inset:0;pointer-events:none;--size:var(--coarse);background:linear-gradient(90deg,transparent calc(50% - .5px),#bdd8f9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#bdd8f9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px));background-size:var(--size) var(--size);background-position:center;opacity:var(--strong)}
+.glass:after{--size:var(--fine);opacity:var(--faint)}
+.opticTitle div{line-height:20px;height:20px;white-space:nowrap}
+.opticTitle label{height:clamp(34px,3.4vw,49px)}
+@media(max-width:700px) and (orientation:portrait),(max-height:610px) and (orientation:landscape){.opticTitle label{height:26px}.opticTitle div{line-height:16px;height:16px}}
+@media(max-width:710px) and (orientation:landscape){.brand{display:none}header{justify-content:flex-end}#modes button{padding-inline:7px}#trueToggle:before{display:none}}
+@media(max-width:550px) and (orientation:landscape){.group button span,#freeze{display:none}.group{gap:3px}#modes button{font-size:10px;padding-inline:5px}}
+@media(max-width:700px) and (orientation:portrait) and (max-height:710px){#trueView{--top:calc(4vh + 96px)}.trueMode #modes{top:calc(100% + 16px)}.opticTitle label{height:22px}.measured{height:26px}}
+@media(max-width:660px){.opticTitle span{font-size:10px}.opticTitle div{font-size:12px}.opticTitle label{max-width:calc(100% - 82px)}}
 </style></head>
 <body>
 <canvas id="view" aria-label="3D scale explorer. Scroll to zoom. Drag to orbit."></canvas>
@@ -223,7 +304,7 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
 <div id="hud">
 <header>
  <div class="brand"><svg viewBox="0 0 44 44"><g transform="rotate(-35 22 22)"><circle cx="22" cy="22" r="15.8"/><ellipse cx="22" cy="22" rx="21.7" ry="7"/><ellipse cx="22" cy="22" rx="15.8" ry="11.6"/><circle cx="22" cy="22" r="2.5" fill="currentColor" stroke="none"/></g></svg>CONTINUUM</div>
- <nav id="modes" aria-label="Explore"><button>Sizes</button><button>Waves</button><button>Particles</button></nav>
+ <nav id="modes" aria-label="Explore"><button>Sizes</button><button>Waves</button><button>Particles</button><button id="trueToggle" title="True Scale (T)">True Scale</button></nav>
  <div class="group">
  <button class="pill" id="index" aria-label="All scales" title="All scales (I)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All scales</span></button>
  <button class="pill" id="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M15.5 8.5q3 3.5 0 7M18.5 5q6 7 0 14"/><path id="silent" d="m16 10 5 5m0-5-5 5"/></svg><span id="soundText">Sound off</span></button>
@@ -231,6 +312,17 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
  <button class="circle" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
  </div>
 </header>
+<section id="trueView" aria-label="True Scale" hidden>
+ <div class="trueHead"><button id="travel" aria-pressed="true">Travel</button><button id="pin" aria-pressed="false">Pin pair</button></div>
+ <div id="optics"></div>
+ <div id="trueTools">
+  <button id="outScale" title="Zoom out (−)" aria-label="Zoom out">−</button>
+  <div id="logRail"><input id="logZoom" type="range" step="any" aria-label="True scale zoom"><div id="logMarks"></div></div>
+  <button id="inScale" title="Zoom in (+)" aria-label="Zoom in">+</button>
+  <button id="fitBoth" title="Fit both subjects (R)">Fit both</button>
+ </div>
+ <div id="scaleFoot"><span id="lensHint">Scroll or pinch to zoom · Drag to pan</span><span id="physicalBar"></span><span id="lensRatio"></span></div>
+</section>
 <button id="versus" hidden title="Reopen the last comparison (V)"><svg viewBox="0 0 24 24"><path d="M3 5v14m18-14v14M6 12h12m-3-3 3 3-3 3M9 9l-3 3 3 3"/></svg>Compare with <span id="vsName"></span></button>
 <section id="stage" hidden aria-label="Length comparison">
  <button id="leftItem" class="subject"><i></i><b></b><span></span><small></small></button>
@@ -257,7 +349,7 @@ dialog p{color:#c7cbd3;font-size:15px;line-height:1.55}dialog small{font-size:12
 <div id="rail" role="slider" aria-label="Zoom from cosmic to subatomic" aria-valuemin="0" aria-valuemax="80" tabindex="0"><div id="track"></div><div id="cursor"></div><div id="tip" hidden></div></div>
 </footer></div>
 <dialog id="menu"><button aria-label="Close" class="close circle">✕</button><div class="micro">Continuum</div><h2>All scales</h2><input id="find" type="search" placeholder="Search objects, waves and particles" aria-label="Search the catalogue"><div id="filters"></div><small id="resultCount"></small><div id="list"></div><p id="empty" hidden>No matches. Try another category or a shorter search.</p></dialog>
-<dialog id="detail"><button aria-label="Close" class="close circle">✕</button><div class="micro" id="category"></div><h2 id="heading"></h2><p id="description"></p><small id="note"></small><hr><small>Scroll or pinch to zoom. Drag to orbit. Use ← and → for adjacent views, Space for the tour, R to recenter, S for sound, C for human scale, V to compare the previous view, M to freeze motion, and H to hide or show controls. Double-click the scene to toggle controls.</small></dialog>
+<dialog id="detail"><button aria-label="Close" class="close circle">✕</button><div class="micro" id="category"></div><h2 id="heading"></h2><p id="description"></p><small id="note"></small><hr><small>Scroll or pinch to zoom. Drag to orbit. Use ← and → for adjacent views, Space for the tour, R to recenter, S for sound, C for human scale, V to compare the previous view, T for True Scale, M to freeze motion, and H to hide or show controls. Double-click the scene to toggle controls.</small></dialog>
 <dialog id="comparison"><button aria-label="Close" class="close circle">✕</button>
 <div class="micro">Size comparison</div><h2 id="compareTitle"></h2><div id="measure"></div>
 <div id="relative"></div><div id="diagram"><svg class="man" viewBox="0 0 34 62" aria-hidden="true"><circle cx="17" cy="5" r="4.5"/><path d="M14 10Q17 11 20 10L26 13Q28 14 28 17L31 32Q30 35 28 33L24 18L23 31L22 59Q21 62 18.8 60L17 36L15 60Q13 62 12 59L10.8 31L10 18L6 33Q4 35 3 32L6 16Q6.4 13.3 9 12Z"/></svg><div class="levels"><span id="scaleCaption"></span><div id="ladder"></div><small id="decades"></small></div></div>

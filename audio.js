@@ -88,12 +88,12 @@ speaker.onclick=async()=>{
  }catch(err){$('soundText').textContent='Unavailable';console.warn(err)}
 };
 
-function scoreFrame(x,dt){
+function scoreFrame(x,dt,subject=current){
  if(!score||muted||document.hidden)return;
  const s=score,now=s.ctx.currentTime;
  const speed=s.prev<0?0:Math.min(1,Math.abs(x-s.prev)/Math.max(dt,.016)*.53);
  const dir=x<s.prev?-1:1;s.prev=x;
- const section=catalogue[current][2];
+ const section=catalogue[subject][2];
  const group=section<2?0:section<4?1:section<6?2:3;
  s.group=group;
  s.tone.frequency.setTargetAtTime(123+310*x/LAST+speed*(dir>0?490:224),now,.29);
@@ -102,10 +102,10 @@ function scoreFrame(x,dt){
  while(s.next<now+.54){
   s.beat(s.step,s.next,group);s.next+=60/72/2;s.step=(s.step+1)%128;
  }
- if(s.idx!==current&&now-s.lastNote>1.8){
+ if(s.idx!==subject&&now-s.lastNote>1.8){
   const chord=s.chords[Math.floor(((s.step+126)%128)/8)];
   s.note(chord[dir>0?5:3],now+.07,.032,3.14,dir*.54);
-  s.idx=current;s.lastNote=now;
+  s.idx=subject;s.lastNote=now;
  }
 }
 document.addEventListener('visibilitychange',()=>{
