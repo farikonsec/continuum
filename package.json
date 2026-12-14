@@ -1,0 +1,14 @@
+{
+  "name": "continuum-explorer",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node verify.mjs",
+    "pages": "npm run build && mkdir -p docs && cp dist/Continuum.html docs/index.html && touch docs/.nojekyll"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "wabt": "1.0.39"
+  }
+}
